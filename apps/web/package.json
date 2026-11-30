@@ -1,5 +1,5 @@
 {
-  "name": "web",
+  "name": "@karsacv/web",
   "private": true,
   "type": "module",
   "scripts": {
@@ -24,5 +24,6 @@
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "bun@1.4.0"
+
 }

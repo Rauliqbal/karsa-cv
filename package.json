@@ -1,12 +1,18 @@
 {
   "name": "karsacv",
-  "module": "index.ts",
-  "type": "module",
   "private": true,
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun run --parallel --filter '*' dev",
+    "dev:api": "bun run --filter @karsacv/api dev",
+    "dev:web": "bun run --filter @karsacv/web dev",
+    "typecheck": "bun run --filter '*' typecheck",
+    "db:generate": "bun run --filter @karsacv/api db:generate",
+    "db:migrate": "bun run --filter @karsacv/api db:migrate",
+    "db:push": "bun run --filter @karsacv/api db:push",
+    "db:studio": "bun run --filter @karsacv/api db:studio",
+    "db:seed": "bun run --filter @karsacv/api db:seed"
   }
 }
