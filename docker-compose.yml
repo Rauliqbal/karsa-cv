@@ -1,0 +1,38 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    container_name: karsacv-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:3001:3001"
+    networks:
+      - karsacv-network
+
+  web:
+    build: 
+      context: .
+      dockerfile: docker/web.Dockerfile
+    container_name: karsacv-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NITRO_HOST: 0.0.0.0
+      NITRO_PORT: 3000
+      NUXT_PUBLIC_API_BASE: https://api-karsacv.rauliqbal.my.id
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - karsacv-network
+
+networks:
+  karsa-network:
+    driver: bridge

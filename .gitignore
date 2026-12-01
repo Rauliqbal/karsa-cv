@@ -5,6 +5,8 @@ node_modules
 out
 dist
 *.tgz
+.nuxt/
+.output/
 
 # code coverage
 coverage
@@ -14,6 +16,7 @@ coverage
 logs
 _.log
 report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+*.log
 
 # dotenv environment variable files
 .env
@@ -21,6 +24,9 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .env.test.local
 .env.production.local
 .env.local
+.env.*
+!.env.example
+!.env.*.example
 
 # caches
 .eslintcache
@@ -32,3 +38,10 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# local database
+apps/api/src/data/
+apps/api/data/
+*.db
+*.db-shm
+*.db-wal

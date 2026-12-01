@@ -5,14 +5,28 @@
     ".": "./src/app.ts"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts"
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "bun run src/seed.ts"
   },
   "dependencies": {
-    "elysia": "latest"
+    "@clerk/backend": "^3.34.0",
+    "@elysiajs/cors": "^1.4.3",
+    "@napi-rs/canvas": "^1.2.1",
+    "docx": "^9.16.2",
+    "drizzle-orm": "^0.45.4",
+    "elysia": "^1.4.32",
+    "pdf-lib": "^1.17.1"
   },
   "devDependencies": {
-    "bun-types": "latest"
+    "bun-types": "latest",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.0.2"
   },
   "module": "src/index.js"
 }

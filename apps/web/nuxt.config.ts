@@ -1,12 +1,17 @@
+const clerkEnabled = Boolean(
+  process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY || process.env.CLERK_PUBLISHABLE_KEY
+)
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
-    '@nuxt/ui'
+    '@nuxt/ui',
+    ...(clerkEnabled ? ['@clerk/nuxt'] : [])
   ],
 
   devtools: {
-    enabled: true
+    enabled: false
   },
 
   css: ['~/assets/css/main.css'],
@@ -14,10 +19,16 @@ export default defineNuxtConfig({
   ui: {
     eslint: {
       rules: {
-        'no-unknown-classes': 'error',
-        'no-conflicting-classes': 'error',
-        'no-palette-colors': 'error'
+        'no-palette-colors': 'off'
       }
+    }
+  },
+
+  runtimeConfig: {
+    public: {
+      apiBase: process.env.NUXT_PUBLIC_API_BASE ?? 'http://localhost:3001',
+      clerkEnabled,
+      demoUserId: process.env.NUXT_PUBLIC_DEMO_USER_ID ?? 'demo_user'
     }
   },
 

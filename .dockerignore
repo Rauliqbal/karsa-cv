@@ -1,0 +1,13 @@
+.git
+node_modules
+**/node_modules
+**/.nuxt
+**/.output
+**/dist
+.env
+.env.*
+!.env.example
+data
+*.db
+*.sqlite
+*.sqlite3
