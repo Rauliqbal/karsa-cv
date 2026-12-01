@@ -1,4 +1,4 @@
-gitmodule.exports = {
+module.exports = {
   apps: [
     {
       name: "karsacv-api",
