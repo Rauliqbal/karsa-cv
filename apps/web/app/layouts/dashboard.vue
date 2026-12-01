@@ -27,7 +27,7 @@ const menuItems = computed<DropdownMenuItem[]>(() => [
 </script>
 
 <template>
-  <div class="min-h-screen bg-surface/40">
+  <div class="min-h-screen bg-ivory">
     <UHeader :ui="{ root: 'border-outline/70 bg-white/90 backdrop-blur' }">
       <template #left>
         <NuxtLink

@@ -87,7 +87,7 @@ const exportSelected = async (format: 'pdf' | 'docx' | 'png') => {
       class="rounded-2xl"
     />
 
-    <div class="flex flex-wrap items-center gap-3 rounded-3xl border border-outline bg-white p-4 shadow-soft">
+    <div class="flex flex-wrap items-center gap-3 rounded-[14px] border border-outline bg-white p-4 shadow-soft">
       <div class="mr-auto">
         <p class="text-sm font-semibold text-ink">
           Template aktif
@@ -149,7 +149,7 @@ const exportSelected = async (format: 'pdf' | 'docx' | 'png') => {
         <UCard
           v-for="template in cvTemplates.filter(item => item.category === group.key)"
           :key="template.id"
-          class="overflow-hidden rounded-3xl border border-outline shadow-soft"
+          class="overflow-hidden rounded-[14px] border border-outline shadow-soft"
           :class="activeId === template.id ? 'ring-2 ring-sky-500' : ''"
         >
           <div

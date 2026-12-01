@@ -3,7 +3,7 @@ const auth = useAppAuth()
 </script>
 
 <template>
-  <UHeader :ui="{ root: 'border-outline/70 bg-white/90 backdrop-blur' }">
+  <UHeader :ui="{ root: 'border-outline/70 bg-white/85 backdrop-blur' }">
     <template #left>
       <NuxtLink
         to="/"

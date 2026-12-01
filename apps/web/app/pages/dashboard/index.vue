@@ -128,7 +128,7 @@ watch(() => auth.isSignedIn.value, (signedIn) => {
     />
 
     <section class="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
-      <UCard class="rounded-3xl border border-outline shadow-soft">
+      <UCard class="rounded-[14px] border border-outline shadow-soft">
         <template #header>
           <div class="flex items-center justify-between gap-4">
             <div>
@@ -166,7 +166,7 @@ watch(() => auth.isSignedIn.value, (signedIn) => {
         </p>
       </UCard>
 
-      <UCard class="rounded-3xl border border-outline shadow-soft">
+      <UCard class="rounded-[14px] border border-outline shadow-soft">
         <template #header>
           <p class="text-sm font-semibold text-ink-subtle">
             Ringkasan data
@@ -194,7 +194,7 @@ watch(() => auth.isSignedIn.value, (signedIn) => {
     </section>
 
     <section class="grid gap-5 lg:grid-cols-[1fr_1.25fr]">
-      <UCard class="rounded-3xl border border-outline shadow-soft">
+      <UCard class="rounded-[14px] border border-outline shadow-soft">
         <template #header>
           <div class="flex items-center justify-between">
             <p class="text-sm font-semibold text-ink-subtle">
@@ -259,7 +259,7 @@ watch(() => auth.isSignedIn.value, (signedIn) => {
         </template>
       </UCard>
 
-      <UCard class="rounded-3xl border border-outline shadow-soft">
+      <UCard class="rounded-[14px] border border-outline shadow-soft">
         <template #header>
           <div>
             <p class="text-sm font-semibold text-ink-subtle">

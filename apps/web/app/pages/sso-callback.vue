@@ -43,7 +43,7 @@ useSeoMeta({ title: 'Memproses masuk — Karsa CV' })
 
 <template>
   <div class="flex min-h-screen items-center justify-center bg-white px-5">
-    <UCard class="w-full max-w-md rounded-3xl border border-outline shadow-soft">
+    <UCard class="w-full max-w-md rounded-[14px] border border-outline shadow-soft">
       <div class="py-6 text-center">
         <span class="mx-auto flex size-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
           <UIcon

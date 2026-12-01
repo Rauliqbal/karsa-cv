@@ -85,7 +85,7 @@ const exportCv = async (format: 'pdf' | 'docx' | 'png') => {
       class="rounded-2xl"
     />
 
-    <div class="flex flex-wrap items-center gap-3 rounded-3xl border border-outline bg-white p-4 shadow-soft">
+    <div class="flex flex-wrap items-center gap-3 rounded-[14px] border border-outline bg-white p-4 shadow-soft">
       <div class="mr-auto">
         <p class="text-xs font-semibold tracking-wide text-ink-subtle uppercase">
           Template aktif
@@ -112,7 +112,7 @@ const exportCv = async (format: 'pdf' | 'docx' | 'png') => {
       </div>
     </div>
 
-    <div class="rounded-3xl border border-outline bg-surface/60 p-4 sm:p-8">
+    <div class="rounded-[14px] border border-outline bg-surface/60 p-4 sm:p-8">
       <div
         v-if="loading && !state"
         class="mx-auto aspect-[1/1.414] w-full max-w-2xl animate-pulse rounded-2xl bg-white shadow-soft"

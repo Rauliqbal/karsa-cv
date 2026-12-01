@@ -4,16 +4,19 @@ const clerkEnabled = Boolean(
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  ssr: false,
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
     ...(clerkEnabled ? ['@clerk/nuxt'] : [])
   ],
+  ssr: false,
   devtools: {
     enabled: false
   },
   css: ['~/assets/css/main.css'],
+  colorMode: {
+    preference: 'light'
+  },
   ui: {
     eslint: {
       rules: {

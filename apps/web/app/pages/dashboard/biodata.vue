@@ -218,7 +218,7 @@ const discard = () => {
       class="space-y-6"
       @submit.prevent="save"
     >
-      <UCard class="rounded-3xl border border-outline shadow-soft">
+      <UCard class="rounded-[14px] border border-outline shadow-soft">
         <template #header>
           <div class="flex items-start gap-3">
             <span class="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
@@ -319,7 +319,7 @@ const discard = () => {
         </div>
       </UCard>
 
-      <UCard class="rounded-3xl border border-outline shadow-soft">
+      <UCard class="rounded-[14px] border border-outline shadow-soft">
         <template #header>
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-start gap-3">
@@ -448,7 +448,7 @@ const discard = () => {
       </UCard>
 
       <div class="grid gap-6 lg:grid-cols-2">
-        <UCard class="rounded-3xl border border-outline shadow-soft">
+        <UCard class="rounded-[14px] border border-outline shadow-soft">
           <template #header>
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-start gap-3">
@@ -564,7 +564,7 @@ const discard = () => {
           </div>
         </UCard>
 
-        <UCard class="rounded-3xl border border-outline shadow-soft">
+        <UCard class="rounded-[14px] border border-outline shadow-soft">
           <template #header>
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-start gap-3">
@@ -665,7 +665,7 @@ const discard = () => {
         </UCard>
       </div>
 
-      <UCard class="rounded-3xl border border-outline shadow-soft">
+      <UCard class="rounded-[14px] border border-outline shadow-soft">
         <template #header>
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-start gap-3">
@@ -743,7 +743,7 @@ const discard = () => {
         </div>
       </UCard>
 
-      <div class="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-outline bg-white/95 p-4 shadow-lift backdrop-blur">
+      <div class="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-outline bg-white/95 p-4 shadow-lift backdrop-blur">
         <p class="text-sm text-ink-muted">
           Perubahan belum tersimpan sampai Anda menekan tombol simpan.
         </p>

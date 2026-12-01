@@ -2,45 +2,61 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --font-sans: 'Atkinson Hyperlegible', 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Nunito', 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-resume: 'Source Sans 3', 'Inter', ui-sans-serif, sans-serif;
 
-  --color-sky-50: #EFF6FF;
-  --color-sky-100: #DBEAFE;
-  --color-sky-200: #BFDBFE;
-  --color-sky-300: #93C5FD;
-  --color-sky-400: #60A5FA;
-  --color-sky-500: #3B82F6;
-  --color-sky-600: #2563EB;
-  --color-sky-700: #1D4ED8;
-  --color-sky-800: #1E40AF;
-  --color-sky-900: #1E3A8A;
+  --color-forest: #173D32;
+  --color-forest-deep: #102C25;
+  --color-forest-soft: #E7EFEA;
+  --color-ivory: #F6F2E9;
+  --color-terracotta: #C47755;
+  --color-terracotta-deep: #A96345;
+  --color-gold: #D5B895;
 
-  --color-sun: #FBBF24;
-  --color-sun-bright: #FCD34D;
-  --color-sun-deep: #D97706;
-  --color-sun-soft: #FEF3C7;
+  --color-success: #26845B;
+  --color-warning: #C18A36;
+  --color-danger: #C65353;
+  --color-info: #477CA5;
 
-  --color-leaf: #22C55E;
-  --color-leaf-deep: #16A34A;
-  --color-leaf-soft: #DCFCE7;
+  --color-ink: #171B19;
+  --color-ink-muted: #303733;
+  --color-ink-subtle: #68716C;
+  --color-outline: #E2E6E2;
+  --color-surface: #F8F9F7;
 
-  --color-coral: #F87171;
-  --color-coral-soft: #FEE2E2;
+  /* Existing utility names now resolve to the KARSA palette. */
+  --color-sky-50: #F2F6F3;
+  --color-sky-100: #E7EFEA;
+  --color-sky-200: #C8D9CF;
+  --color-sky-300: #A6C6B1;
+  --color-sky-400: #65917B;
+  --color-sky-500: #173D32;
+  --color-sky-600: #173D32;
+  --color-sky-700: #173D32;
+  --color-sky-800: #102C25;
+  --color-sky-900: #102C25;
+  --color-sun: #D5B895;
+  --color-sun-bright: #E6D2B5;
+  --color-sun-deep: #A96345;
+  --color-sun-soft: #F6F2E9;
+  --color-leaf: #26845B;
+  --color-leaf-deep: #26845B;
+  --color-leaf-soft: #E7EFEA;
+  --color-coral: #C65353;
+  --color-coral-soft: #F8E9E7;
+  --color-berry: #477CA5;
+  --color-berry-soft: #EAF1F5;
 
-  --color-berry: #A855F7;
-  --color-berry-soft: #F3E8FF;
-
-  --color-ink: #0F172A;
-  --color-ink-muted: #475569;
-  --color-ink-subtle: #94A3B8;
-
-  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.06);
-  --shadow-lift: 0 12px 32px rgba(59, 130, 246, 0.15);
+  --shadow-soft: 0 1px 2px rgba(23, 27, 25, 0.05), 0 4px 12px rgba(23, 27, 25, 0.04);
+  --shadow-lift: 0 12px 32px rgba(23, 27, 25, 0.08);
 }
 
 :root {
   color-scheme: light;
+  --ui-primary: var(--color-forest);
+  --ui-secondary: var(--color-terracotta);
+  --ui-border: var(--color-outline);
 }
 
 html {
@@ -49,9 +65,9 @@ html {
 
 body {
   font-family: var(--font-sans);
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: var(--color-ink);
-  background: #ffffff;
+  background: var(--color-ivory);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -60,8 +76,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-sky-100);
-  color: var(--color-sky-700);
+  background: var(--color-forest-soft);
+  color: var(--color-forest-deep);
 }
 
 button,
@@ -73,7 +89,7 @@ select {
 }
 
 :where(a, button, input, textarea, select, [role='button']):focus-visible {
-  outline: 3px solid color-mix(in oklab, var(--color-sky-500) 35%, transparent);
+  outline: 3px solid color-mix(in oklab, var(--color-forest) 35%, transparent);
   outline-offset: 2px;
 }
 

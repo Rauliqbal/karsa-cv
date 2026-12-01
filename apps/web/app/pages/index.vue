@@ -74,7 +74,7 @@ const steps = [
           <div class="relative mx-auto w-full max-w-xl">
             <div class="absolute -top-6 -right-4 size-24 rounded-full bg-sun-soft/80 blur-2xl" />
             <div class="absolute -bottom-8 -left-6 size-32 rounded-full bg-sky-100/70 blur-2xl" />
-            <div class="relative overflow-hidden rounded-[28px] border border-outline bg-white p-6 shadow-lift sm:p-8">
+            <div class="relative overflow-hidden rounded-[20px] border border-outline bg-white p-6 shadow-lift sm:p-8">
               <div class="flex items-center justify-between">
                 <div class="space-y-2">
                   <div class="h-4 w-40 rounded-full bg-ink" />
@@ -125,7 +125,7 @@ const steps = [
           <UCard
             v-for="template in cvTemplates"
             :key="template.id"
-            class="rounded-3xl border-outline shadow-soft transition-transform duration-200 hover:-translate-y-1"
+            class="rounded-[14px] border-b-4 border-b-terracotta border-outline shadow-soft transition-transform duration-200 hover:-translate-y-1"
           >
             <div
               class="mb-4 h-28 rounded-2xl border border-outline/70 p-4"
@@ -178,7 +178,7 @@ const steps = [
           <div
             v-for="step in steps"
             :key="step.number"
-            class="rounded-3xl border border-outline bg-surface/60 p-6"
+            class="rounded-[14px] border border-outline bg-white p-6"
           >
             <p class="font-display text-3xl font-bold text-sky-300">
               {{ step.number }}

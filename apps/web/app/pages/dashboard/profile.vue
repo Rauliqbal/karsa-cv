@@ -74,7 +74,7 @@ const accountFields = computed(() => [
     />
 
     <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-      <UCard class="rounded-3xl border border-outline shadow-soft">
+      <UCard class="rounded-[14px] border border-outline shadow-soft">
         <template #header>
           <div class="flex items-start gap-3">
             <span class="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
@@ -149,7 +149,7 @@ const accountFields = computed(() => [
       </UCard>
 
       <div class="space-y-6">
-        <UCard class="rounded-3xl border border-outline shadow-soft">
+        <UCard class="rounded-[14px] border border-outline shadow-soft">
           <template #header>
             <div class="flex items-start gap-3">
               <span class="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-leaf-soft text-leaf-deep">
@@ -191,7 +191,7 @@ const accountFields = computed(() => [
           </dl>
         </UCard>
 
-        <UCard class="rounded-3xl border border-outline bg-sky-50/70 shadow-soft">
+        <UCard class="rounded-[14px] border border-outline bg-sky-50/70 shadow-soft">
           <template #header>
             <p class="font-display text-lg font-bold text-ink">
               Kenapa dua nama?

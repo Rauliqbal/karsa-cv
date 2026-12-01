@@ -34,7 +34,7 @@ const compact = computed(() => props.template.layout === 'compact')
 
 <template>
   <article
-    class="relative mx-auto aspect-[1/1.414] w-full overflow-hidden rounded-2xl border border-outline bg-white shadow-soft"
+    class="font-resume relative mx-auto aspect-[1/1.414] w-full overflow-hidden rounded-2xl border border-outline bg-white shadow-soft"
     :style="{ maxWidth: '620px' }"
     aria-label="Pratinjau CV"
   >
