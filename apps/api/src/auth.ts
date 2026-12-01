@@ -22,13 +22,27 @@ export async function resolveIdentity(request: Request, headers: Headers): Promi
 
   if (clerk && authorization?.startsWith('Bearer ')) {
     try {
-      const state = await clerk.authenticateRequest(request)
+      const authorizedParties = process.env.CLERK_AUTHORIZED_PARTIES
+        ?.split(',')
+        .map(value => value.trim())
+        .filter(Boolean)
+
+      const state = await clerk.authenticateRequest(request, {
+        ...(authorizedParties?.length ? { authorizedParties } : {})
+      })
       const auth = state.toAuth()
       if (state.isAuthenticated && auth?.userId) {
         return { userId: auth.userId, source: 'clerk' }
       }
-    } catch {
-      // An invalid or expired token simply falls through to the dev path below.
+
+      if (process.env.NODE_ENV !== 'production') {
+        const reason = 'reason' in state ? (state as { reason?: string }).reason : undefined
+        console.warn('[auth] Clerk token rejected', reason ?? state.status)
+      }
+    } catch (error) {
+      if (process.env.NODE_ENV !== 'production') {
+        console.warn('[auth] Clerk authenticateRequest failed', error instanceof Error ? error.message : error)
+      }
     }
   }
 

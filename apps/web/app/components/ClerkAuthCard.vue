@@ -169,13 +169,22 @@ const continueWith = async (strategy: (typeof oauthProviders)[number]['strategy'
   }
 }
 
-const openHostedFlow = () => {
-  const client = clerk.value as unknown as {
-    openSignIn?: (options?: Record<string, unknown>) => void
-    openSignUp?: (options?: Record<string, unknown>) => void
-  } | null
-  if (isSignUp.value) client?.openSignUp?.({ routing: 'modal' })
-  else client?.openSignIn?.({ routing: 'modal' })
+const openHostedFlow = async () => {
+  message.value = ''
+  try {
+    const client = clerk.value as unknown as {
+      openSignIn?: (options?: Record<string, unknown>) => Promise<unknown> | undefined
+      openSignUp?: (options?: Record<string, unknown>) => Promise<unknown> | undefined
+    } | null
+    const open = isSignUp.value ? client?.openSignUp : client?.openSignIn
+    if (!open) {
+      message.value = 'UI Clerk belum tersedia. Pastikan NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY valid dan domain diizinkan di Clerk Dashboard.'
+      return
+    }
+    await open({ routing: 'modal' })
+  } catch (error) {
+    message.value = errorMessage(error)
+  }
 }
 </script>
 

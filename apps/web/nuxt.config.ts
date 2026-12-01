@@ -4,18 +4,16 @@ const clerkEnabled = Boolean(
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  ssr: false,
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
     ...(clerkEnabled ? ['@clerk/nuxt'] : [])
   ],
-
   devtools: {
     enabled: false
   },
-
   css: ['~/assets/css/main.css'],
-
   ui: {
     eslint: {
       rules: {
@@ -23,7 +21,6 @@ export default defineNuxtConfig({
       }
     }
   },
-
   runtimeConfig: {
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE ?? 'http://localhost:3001',
@@ -31,13 +28,10 @@ export default defineNuxtConfig({
       demoUserId: process.env.NUXT_PUBLIC_DEMO_USER_ID ?? 'demo_user'
     }
   },
-
   routeRules: {
     '/': { prerender: true }
   },
-
   compatibilityDate: '2026-06-30',
-
   eslint: {
     config: {
       stylistic: {
