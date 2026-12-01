@@ -14,5 +14,11 @@
     "db:push": "bun run --filter @karsacv/api db:push",
     "db:studio": "bun run --filter @karsacv/api db:studio",
     "db:seed": "bun run --filter @karsacv/api db:seed"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0"
   }
 }

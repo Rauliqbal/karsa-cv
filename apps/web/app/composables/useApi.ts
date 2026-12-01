@@ -7,7 +7,11 @@ export function useApi() {
     const headers = new Headers()
     if (config.public.clerkEnabled) {
       const token = await auth.getToken()
-      if (token) headers.set('Authorization', `Bearer ${token}`)
+      if (token) {
+        headers.set('Authorization', `Bearer ${token}`)
+      } else if (auth.isSignedIn.value) {
+        console.warn('[api] Clerk session aktif tetapi token tidak tersedia.')
+      }
     } else {
       headers.set('x-user-id', config.public.demoUserId as string)
     }
