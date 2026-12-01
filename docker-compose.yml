@@ -7,11 +7,11 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      PORT: 3001
+      PORT: 8001
     volumes:
       - ./data:/app/data
     ports:
-      - "127.0.0.1:3001:3001"
+      - "127.0.0.1:8001:8001"
     networks:
       - karsacv-network
 
@@ -24,12 +24,12 @@ services:
     environment:
       NODE_ENV: production
       NITRO_HOST: 0.0.0.0
-      NITRO_PORT: 3000
+      NITRO_PORT: 3001
       NUXT_PUBLIC_API_BASE: https://api-karsacv.rauliqbal.my.id
     volumes:
       - ./data:/app/data
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:3001:3001"
     networks:
       - karsacv-network
 
