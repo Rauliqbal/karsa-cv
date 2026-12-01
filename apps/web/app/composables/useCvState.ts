@@ -4,8 +4,27 @@ export function useCvState() {
   const state = useState<ApiState | null>('cv-state', () => null)
   const loading = useState<boolean>('cv-state-loading', () => false)
   const { request } = useApi()
+  const auth = useAppAuth()
 
   const refresh = async () => {
+    if (!auth.isLoaded.value) {
+      await new Promise<void>((resolve) => {
+        const stop = watch(
+          () => auth.isLoaded.value,
+          (loaded) => {
+            if (!loaded) return
+            stop()
+            resolve()
+          },
+          { immediate: true }
+        )
+      })
+    }
+
+    if (!auth.isSignedIn.value) {
+      return null
+    }
+
     loading.value = true
     try {
       state.value = await request<ApiState>('/api/state')

@@ -51,6 +51,14 @@ export async function resolveIdentity(request: Request, headers: Headers): Promi
     return { userId: devUserId, source: 'dev' }
   }
 
+  if (process.env.NODE_ENV !== 'production') {
+    if (!clerk) {
+      console.warn('[auth] CLERK_SECRET_KEY tidak terbaca di apps/api')
+    } else if (!authorization?.startsWith('Bearer ')) {
+      console.warn('[auth] Header Authorization Bearer tidak dikirim oleh client')
+    }
+  }
+
   return null
 }
 
