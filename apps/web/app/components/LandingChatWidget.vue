@@ -67,7 +67,7 @@ const sendMessage = (question = draft.value) => {
   <div class="group fixed right-6 bottom-6 z-[60] flex flex-col items-end gap-3">
     <section
       v-if="isOpen"
-      class="mb-1 flex max-h-[min(560px,calc(100dvh-7rem))] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[24px] border border-[#e6e8e0] bg-white shadow-[0_24px_60px_rgba(18,32,26,0.2)]"
+      class="mb-1 flex max-h-[min(560px,calc(100dvh-7rem))] w-[min(360px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[24px] border border-[#e6e8e0] bg-white shadow-[0_24px_60px_rgba(18,32,26,0.2)] dark:border-[#2a3732] dark:bg-[#17201c]"
       aria-label="Chat bantuan Naura"
     >
       <header class="flex items-center gap-3 bg-gradient-to-br from-[#0e8560] to-[#064e38] px-4 py-3.5 text-white">
@@ -80,13 +80,13 @@ const sendMessage = (question = draft.value) => {
         </span>
       </header>
 
-      <div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-[#fafaf6] p-4">
+      <div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-[#fafaf6] p-4 dark:bg-[#101815]">
         <div
           v-for="(message, index) in messages"
           :key="index"
           class="max-w-[92%] rounded-2xl px-3.5 py-2.5 text-sm leading-6"
           :class="message.role === 'assistant'
-            ? 'self-start rounded-tl-sm border border-[#e6e8e0] bg-white text-[#34433b]'
+            ? 'self-start rounded-tl-sm border border-[#e6e8e0] bg-white text-[#34433b] dark:border-[#2a3732] dark:bg-[#17201c] dark:text-[#d6e0da]'
             : 'self-end rounded-tr-sm bg-[#0b7a55] text-white'"
         >
           {{ message.text }}
@@ -96,7 +96,7 @@ const sendMessage = (question = draft.value) => {
             v-for="question in suggestions"
             :key="question.label"
             type="button"
-            class="rounded-full border border-[#0b7a55] bg-white px-3 py-2 text-xs font-semibold text-[#0b7a55] transition hover:bg-[#eef8f3]"
+            class="rounded-full border border-[#0b7a55] bg-white px-3 py-2 text-xs font-semibold text-[#0b7a55] transition hover:bg-[#eef8f3] dark:border-[#4e8f72] dark:bg-[#17201c] dark:text-[#8fd3b3] dark:hover:bg-[#1c2a24]"
             @click="sendMessage(question.question)"
           >
             {{ question.label }}
@@ -104,12 +104,12 @@ const sendMessage = (question = draft.value) => {
         </div>
       </div>
 
-      <form class="flex items-center gap-2 border-t border-[#e6e8e0] bg-white p-3" @submit.prevent="sendMessage()">
+      <form class="flex items-center gap-2 border-t border-[#e6e8e0] bg-white p-3 dark:border-[#2a3732] dark:bg-[#17201c]" @submit.prevent="sendMessage()">
         <input
           v-model="draft"
           aria-label="Tulis pertanyaan"
           autocomplete="off"
-          class="min-h-11 min-w-0 flex-1 rounded-full border border-[#d5d9cf] bg-white px-4 text-sm text-[#12201a] outline-none placeholder:text-[#8a928d] focus:border-[#0b7a55] focus:ring-2 focus:ring-[#0b7a55]/15"
+          class="min-h-11 min-w-0 flex-1 rounded-full border border-[#d5d9cf] bg-white px-4 text-sm text-[#12201a] outline-none placeholder:text-[#8a928d] focus:border-[#0b7a55] dark:border-[#3b4a42] dark:bg-[#101815] dark:text-[#e9efea] dark:placeholder:text-[#8b958f] focus:ring-2 focus:ring-[#0b7a55]/15"
           placeholder="Tulis pertanyaanmu..."
         >
         <button
@@ -123,7 +123,7 @@ const sendMessage = (question = draft.value) => {
     </section>
 
     <div v-if="!isOpen" class="flex items-center gap-3">
-      <span class="pointer-events-none rounded-[15px] border border-[#e6e8e0] bg-[#fffefa] px-4 py-2.5 text-sm font-semibold text-[#26352e] shadow-[0_10px_24px_rgba(18,32,26,0.12)]">
+      <span class="pointer-events-none rounded-[15px] border border-[#e6e8e0] bg-[#fffefa] px-4 py-2.5 text-sm font-semibold text-[#26352e] shadow-[0_10px_24px_rgba(18,32,26,0.12)] dark:border-[#2a3732] dark:bg-[#17201c] dark:text-[#e9efea]">
         Butuh bantuan? Tanya Naura!
       </span>
       <button
@@ -133,7 +133,7 @@ const sendMessage = (question = draft.value) => {
         @click="isOpen = true"
       >
         <UIcon name="i-lucide-message-square-more" class="size-6" />
-        <span class="absolute -top-0.5 right-0 size-[17px] rounded-full border-2 border-[#fafaf6] bg-[#f29e6b]" />
+        <span class="absolute -top-0.5 right-0 size-[17px] rounded-full border-2 border-[#fafaf6] bg-[#f29e6b] dark:border-[#0c1210]" />
       </button>
     </div>
     <button

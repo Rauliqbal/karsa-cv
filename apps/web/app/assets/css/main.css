@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme static {
   /* Site UI: Poppins. CV documents: Inter, so exports match the preview. */
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
@@ -175,6 +177,7 @@ body {
 
 /* Landing page follows the warm, editorial Karsa reference. */
 .landing-page {
+  color-scheme: light;
   --karsa-green: #0b7a55;
   --karsa-green-dark: #12201a;
   --karsa-muted: #4b5851;
@@ -228,6 +231,53 @@ body {
 @media (max-width: 640px) { .landing-wrap { width: min(100% - 36px,520px); }.hero-content { grid-template-columns: 1fr; gap: 25px; padding-block: 48px 54px; }.hero-copy h1 { font-size: clamp(40px,11vw,56px); }.hero-description { font-size: 15px; }.hero-preview-wrap { width: min(100%,390px); }.resume-preview { min-height: 370px; }.resume-main { padding: 20px 16px; }.resume-sidebar { padding: 22px 14px; }.trust-items { justify-content: flex-start; gap: 12px 18px; font-size: 11px; }.landing-section { padding-top: 68px; }.section-heading { margin-bottom: 28px; }.section-heading h2,.steps-panel h2 { font-size: 31px; }.feature-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }.feature-card,.feature-story,.feature-wide,.feature-download { grid-column: auto; grid-row: auto; min-height: 190px; }.feature-story { min-height: 380px; }.feature-wide { align-items: flex-start; }.feature-download { align-items: flex-start; flex-direction: column; }.steps-panel { padding: 36px 22px; }.steps-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 30px; }.step-card { padding: 0; }.template-grid { grid-template-columns: 1fr; }.template-paper { height: 195px; }.faq-section { width: min(100% - 36px,520px); }.faq-item { padding: 15px 16px; }.faq-item summary { font-size: 14px; }.cta-section { padding-block: 60px 65px; }.cta-panel { grid-template-columns: 1fr; gap: 0; padding: 34px 24px 0; }.cta-copy { padding-bottom: 28px; }.cta-copy h2 { font-size: 36px; }.cta-copy>p { font-size: 15px; }.cta-art { min-height: 245px; }.cta-document { width: 180px; height: 225px; }.cta-sticker { left: 2%; }.landing-footer-inner { width: calc(100% - 36px); justify-content: flex-start; padding-block: 22px; }.landing-footer-inner>span:nth-child(2) { flex-basis: calc(100% - 5px); order: 3; } }
 
 @media (max-width: 640px) { .cta-art { flex-basis: min(100%,340px); min-height: 0; }.cta-image { height: 340px; }.cta-bubble { left: -4px; } }
+
+.dark .landing-page {
+  color-scheme: dark;
+  color: #e9efea;
+  background: #0c1210;
+}
+.dark .landing-page .hero-shell { background-color: #0c1210; }
+.dark .landing-page .hero-grid { background-image: linear-gradient(#82968a26 1px,transparent 1px),linear-gradient(90deg,#82968a26 1px,transparent 1px); }
+.dark .landing-page .eyebrow { border-color: #2a4739; background: #17271f; color: #a6d9bf; }
+.dark .landing-page .hero-copy h1,
+.dark .landing-page .section-heading h2,
+.dark .landing-page .steps-panel h2,
+.dark .landing-page .faq-item summary { color: #e9efea; }
+.dark .landing-page .hero-copy h1 span { background-image: linear-gradient(100deg,#8fd3b3,#59c69a 55%,#f0a277); }
+.dark .landing-page .hero-description,
+.dark .landing-page .section-heading p,
+.dark .landing-page .steps-panel .section-heading p,
+.dark .landing-page .feature-card p,
+.dark .landing-page .step-card p,
+.dark .landing-page .template-title p,
+.dark .landing-page .faq-item p { color: #b5c0ba; }
+.dark .landing-page .hero-promises { color: #b5c0ba; }
+.dark .landing-page .hero-promises .icon { color: #8fd3b3; }
+.dark .landing-page .preview-orbit { border-color: #8fd3b344; }
+.dark .landing-page .resume-preview { border-color: #dce6dd; }
+.dark .landing-page .feature-card,
+.dark .landing-page .template-card,
+.dark .landing-page .faq-item { border-color: #2a3732; background-color: #17201c; }
+.dark .landing-page .feature-card h3,
+.dark .landing-page .template-title h3 { color: #e9efea; }
+.dark .landing-page .feature-story { border-color: #30463a; background: linear-gradient(150deg,#1c3328,#20291f 58%,#382a22); }
+.dark .landing-page .section-kicker { color: #8fd3b3; }
+.dark .landing-page .feature-dark { background: #101815; }
+.dark .landing-page .feature-dark h3 { color: #f2f7f3; }
+.dark .landing-page .feature-dark p { color: #b5c0ba; }
+.dark .landing-page .feature-icon { background: #1c2a24; color: #8fd3b3; }
+.dark .landing-page .ats-bars i:last-child { background: #2a3732; }
+.dark .landing-page .mini-template { background: #f3f4ee; }
+.dark .landing-page .feature-download { background: #17271f; }
+.dark .landing-page .feature-download .feature-icon { background: #20352a; }
+.dark .landing-page .steps-panel { background: linear-gradient(150deg,#17271f,#1b251e 58%,#30251f); }
+.dark .landing-page .step-card h3 { color: #e9efea; }
+.dark .landing-page .template-paper { background: #f3f4ee; }
+.dark .landing-page .paper-content i { background-color: #12201a; }
+.dark .landing-page .faq-item summary .icon { color: #8fd3b3; }
+.dark .landing-page .cta-panel { color: #fff; }
+.dark .landing-page .cta-promises { color: #effbf4; }
 
 ::selection {
   background: var(--color-forest-soft);

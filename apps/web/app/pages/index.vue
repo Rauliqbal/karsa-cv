@@ -111,7 +111,7 @@ const faqs = [
                 class="rounded-full bg-gradient-to-br from-[#0e8560] to-[#075e41] text-white shadow-lg shadow-[#0b7a55]/20 transition hover:-translate-y-0.5 hover:shadow-xl"
                 >Ayo, buat CV sekarang</UButton
               >
-              <a class="inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#d5d9cf] bg-white/70 px-6 text-[15px] font-bold text-[#12201a] transition hover:border-[#12201a] hover:bg-white" href="#template"
+              <a class="inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#d5d9cf] bg-white/70 px-6 text-[15px] font-bold text-[#12201a] transition hover:border-[#12201a] hover:bg-white dark:border-[#3b4a42] dark:bg-[#17201c] dark:text-[#e9efea] dark:hover:border-[#8fd3b3] dark:hover:bg-[#1c2a24]" href="#template"
                 >Lihat template</a
               >
             </div>
