@@ -17,6 +17,7 @@ import {
   type User
 } from '../db/schema'
 import { getClerkUser, type AuthIdentity } from '../auth'
+import { isConfiguredAdmin } from '../roles'
 
 type StringMap = Record<string, unknown>
 
@@ -56,7 +57,17 @@ export async function ensureUser(identity: AuthIdentity): Promise<User> {
     .where(eq(users.clerkUserId, identity.userId))
     .limit(1)
 
-  if (existing) return existing
+  if (existing) {
+    if (existing.role !== 'admin' && isConfiguredAdmin(existing.clerkUserId, existing.email)) {
+      const [promoted] = await db.update(users).set({
+        role: 'admin',
+        updatedAt: new Date().toISOString()
+      }).where(eq(users.clerkUserId, identity.userId)).returning()
+
+      if (promoted) return promoted
+    }
+    return existing
+  }
 
   let email = `${identity.userId}@demo.local`
   let username: string | null = null
@@ -76,6 +87,7 @@ export async function ensureUser(identity: AuthIdentity): Promise<User> {
   }
 
   const now = new Date().toISOString()
+  const role = isConfiguredAdmin(identity.userId, email) ? 'admin' : 'guest'
   const [created] = await db
     .insert(users)
     .values({
@@ -84,6 +96,7 @@ export async function ensureUser(identity: AuthIdentity): Promise<User> {
       username,
       fullName,
       avatarUrl,
+      role,
       createdAt: now,
       updatedAt: now
     })

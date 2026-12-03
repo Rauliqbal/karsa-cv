@@ -5,6 +5,7 @@ useSeoMeta({ title: 'Template CV — Karsa CV' })
 
 const { state, loading, refresh, patchState } = useCvState()
 const { request, download } = useApi()
+const { templates, refresh: refreshTemplates, find } = useTemplates()
 
 const activeId = ref('')
 const busyTemplate = ref('')
@@ -12,9 +13,13 @@ const busyExport = ref('')
 const notice = ref('')
 
 const activeResume = computed(() => state.value?.resumes.find(item => item.isDefault) ?? state.value?.resumes[0])
+const role = computed(() => state.value?.user?.role ?? 'guest')
 
 onMounted(async () => {
-  if (!state.value) await refresh()
+  await Promise.all([
+    state.value ? Promise.resolve() : refresh(),
+    refreshTemplates()
+  ])
   activeId.value = activeResume.value?.templateId ?? 'sky-ats'
 })
 
@@ -33,7 +38,7 @@ const chooseTemplate = async (id: string) => {
     })
     patchState(next)
     activeId.value = id
-    notice.value = `Template ${findTemplate(id).name} sekarang dipakai.`
+    notice.value = `Template ${find(id).name} sekarang dipakai.`
   } catch (error) {
     notice.value = error instanceof Error ? error.message : 'Gagal mengganti template.'
   } finally {
@@ -68,15 +73,36 @@ const exportSelected = async (format: 'pdf' | 'docx' | 'png') => {
         size="sm"
         class="rounded-full"
       >
-        Enam pilihan
+        Template
       </UBadge>
       <h1 class="font-display mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         Pilih template CV
       </h1>
       <p class="mt-2 max-w-3xl text-base leading-7 text-ink-muted">
-        Tiga template pertama ramah ATS. Tiga berikutnya punya karakter visual, tetap dengan struktur yang mudah dibaca.
-        Data biodata Anda tidak berubah saat berpindah template.
+        Gunakan template bawaan atau template custom dari studio. Data biodata Anda tidak berubah saat berpindah template.
       </p>
+
+      <UAlert
+        v-if="canUseTemplateStudio(role)"
+        color="primary"
+        variant="subtle"
+        class="mt-5 rounded-2xl"
+        icon="i-lucide-layers"
+        title="Studio template tersedia"
+        description="Anda punya akses creator. Buat template baru dengan cara drag and drop di kanvas."
+      >
+        <template #actions>
+          <UButton
+            to="/studio/templates"
+            color="primary"
+            size="sm"
+            class="rounded-xl"
+            icon="i-lucide-wand-sparkles"
+          >
+            Buka studio
+          </UButton>
+        </template>
+      </UAlert>
     </section>
 
     <UAlert
@@ -87,13 +113,13 @@ const exportSelected = async (format: 'pdf' | 'docx' | 'png') => {
       class="rounded-2xl"
     />
 
-    <div class="flex flex-wrap items-center gap-3 rounded-[14px] border border-outline bg-white p-4 shadow-soft">
+    <div class="flex flex-wrap items-center gap-3 rounded-[14px] border border-outline bg-paper p-4 shadow-soft">
       <div class="mr-auto">
         <p class="text-sm font-semibold text-ink">
           Template aktif
         </p>
         <p class="mt-0.5 text-base font-bold text-sky-700">
-          {{ findTemplate(activeId).name }}
+          {{ find(activeId).name }}
         </p>
       </div>
       <UButton
@@ -125,6 +151,7 @@ const exportSelected = async (format: 'pdf' | 'docx' | 'png') => {
         { key: 'ats', title: 'Ramah ATS', description: 'Struktur sederhana, mudah dipetakan oleh sistem perekrutan.', icon: 'i-lucide-scan-search' },
         { key: 'design', title: 'Template desain', description: 'Karakter visual yang tetap menjaga keterbacaan.', icon: 'i-lucide-palette' }
       ] as const)"
+      v-show="templates.some(template => template.category === group.key)"
       :key="group.key"
       class="space-y-5"
     >
@@ -147,13 +174,13 @@ const exportSelected = async (format: 'pdf' | 'docx' | 'png') => {
 
       <div class="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
         <UCard
-          v-for="template in cvTemplates.filter(item => item.category === group.key)"
+          v-for="template in templates.filter(item => item.category === group.key)"
           :key="template.id"
           class="overflow-hidden rounded-[14px] border border-outline shadow-soft"
           :class="activeId === template.id ? 'ring-2 ring-sky-500' : ''"
         >
           <div
-            class="relative h-44 overflow-hidden border-b border-outline p-5"
+            class="cv-paper relative h-44 overflow-hidden border-b border-outline p-5"
             :style="{ background: template.soft }"
           >
             <div
@@ -217,9 +244,20 @@ const exportSelected = async (format: 'pdf' | 'docx' | 'png') => {
           <template #header>
             <div class="flex items-start justify-between gap-3">
               <div>
-                <p class="font-display text-lg font-bold text-ink">
-                  {{ template.name }}
-                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <p class="font-display text-lg font-bold text-ink">
+                    {{ template.name }}
+                  </p>
+                  <UBadge
+                    v-if="template.custom"
+                    color="primary"
+                    variant="subtle"
+                    size="xs"
+                    class="rounded-full"
+                  >
+                    Studio
+                  </UBadge>
+                </div>
                 <p class="mt-1 text-sm leading-6 text-ink-muted">
                   {{ template.description }}
                 </p>

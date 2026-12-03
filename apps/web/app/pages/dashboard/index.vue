@@ -6,12 +6,13 @@ useSeoMeta({ title: 'Dashboard — Karsa CV' })
 const auth = useAppAuth()
 const { state, loading, refresh } = useCvState()
 const { download } = useApi()
+const { find, refresh: refreshTemplates } = useTemplates()
 
 const busy = ref('')
 const notice = ref('')
 
 const activeResume = computed(() => state.value?.resumes.find(item => item.isDefault) ?? state.value?.resumes[0])
-const template = computed(() => findTemplate(activeResume.value?.templateId))
+const template = computed(() => find(activeResume.value?.templateId))
 const profile = computed(() => state.value?.profile)
 
 const stats = computed(() => [
@@ -69,6 +70,7 @@ const exportCv = async (format: 'pdf' | 'docx' | 'png') => {
 
 onMounted(() => {
   if (auth.isSignedIn.value && !state.value) refresh()
+  refreshTemplates()
 })
 
 watch(() => auth.isSignedIn.value, (signedIn) => {

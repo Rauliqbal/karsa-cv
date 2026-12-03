@@ -25,6 +25,7 @@ export function ensureSchema() {
       username TEXT,
       full_name TEXT,
       avatar_url TEXT,
+      role TEXT NOT NULL DEFAULT 'guest',
       created_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
       updated_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP)
     );
@@ -96,5 +97,26 @@ export function ensureSchema() {
       created_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
       updated_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP)
     );
+
+    CREATE TABLE IF NOT EXISTS custom_templates (
+      id TEXT PRIMARY KEY,
+      owner_id TEXT NOT NULL REFERENCES users(clerk_user_id) ON DELETE CASCADE,
+      name TEXT NOT NULL DEFAULT 'Untitled template',
+      description TEXT NOT NULL DEFAULT '',
+      category TEXT NOT NULL DEFAULT 'design',
+      base_layout TEXT NOT NULL DEFAULT 'classic',
+      accent TEXT NOT NULL DEFAULT '#173D32',
+      soft TEXT NOT NULL DEFAULT '#E7EFEA',
+      canvas TEXT NOT NULL DEFAULT '[]',
+      is_published INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+      updated_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP)
+    );
   `)
+
+  // Additive migrations for databases created before roles existed.
+  const userColumns = sqlite.query('PRAGMA table_info(users)').all() as Array<{ name: string }>
+  if (!userColumns.some(column => column.name === 'role')) {
+    sqlite.exec(`ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'guest'`)
+  }
 }

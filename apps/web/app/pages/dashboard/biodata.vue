@@ -366,7 +366,7 @@ const discard = () => {
           <div
             v-for="(item, index) in draft.experiences"
             :key="item.id"
-            class="rounded-2xl border border-outline bg-white p-5"
+            class="rounded-2xl border border-outline bg-paper p-5"
           >
             <div class="mb-4 flex items-center justify-between">
               <p class="text-sm font-bold text-ink">
@@ -645,7 +645,7 @@ const discard = () => {
                     v-model="project.link"
                     type="url"
                     placeholder="https://github.com/nama-proyek"
-                    class="h-12 w-full rounded-xl border border-outline bg-white px-3 text-base text-ink outline-none focus:border-sky-400"
+                    class="h-12 w-full rounded-xl border border-outline bg-paper px-3 text-base text-ink outline-none focus:border-sky-400"
                   >
                 </UFormField>
                 <UFormField
@@ -656,7 +656,7 @@ const discard = () => {
                     v-model="project.description"
                     rows="3"
                     placeholder="CV builder open source dengan ekspor ramah ATS."
-                    class="w-full rounded-xl border border-outline bg-white px-3 py-2 text-base text-ink outline-none focus:border-sky-400"
+                    class="w-full rounded-xl border border-outline bg-paper px-3 py-2 text-base text-ink outline-none focus:border-sky-400"
                   />
                 </UFormField>
               </div>
@@ -743,7 +743,7 @@ const discard = () => {
         </div>
       </UCard>
 
-      <div class="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-outline bg-white/95 p-4 shadow-lift backdrop-blur">
+      <div class="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-outline bg-paper/95 p-4 shadow-lift backdrop-blur">
         <p class="text-sm text-ink-muted">
           Perubahan belum tersimpan sampai Anda menekan tombol simpan.
         </p>

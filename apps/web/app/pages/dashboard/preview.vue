@@ -5,15 +5,17 @@ useSeoMeta({ title: 'Pratinjau CV — Karsa CV' })
 
 const { state, loading, refresh } = useCvState()
 const { download } = useApi()
+const { find, refresh: refreshTemplates } = useTemplates()
 
 const busy = ref('')
 const notice = ref('')
 
 const activeResume = computed(() => state.value?.resumes.find(item => item.isDefault) ?? state.value?.resumes[0])
-const template = computed(() => findTemplate(activeResume.value?.templateId))
+const template = computed(() => find(activeResume.value?.templateId))
 
 onMounted(() => {
   if (!state.value) refresh()
+  refreshTemplates()
 })
 
 const exportCv = async (format: 'pdf' | 'docx' | 'png') => {
@@ -85,7 +87,7 @@ const exportCv = async (format: 'pdf' | 'docx' | 'png') => {
       class="rounded-2xl"
     />
 
-    <div class="flex flex-wrap items-center gap-3 rounded-[14px] border border-outline bg-white p-4 shadow-soft">
+    <div class="flex flex-wrap items-center gap-3 rounded-[14px] border border-outline bg-paper p-4 shadow-soft">
       <div class="mr-auto">
         <p class="text-xs font-semibold tracking-wide text-ink-subtle uppercase">
           Template aktif
@@ -115,7 +117,7 @@ const exportCv = async (format: 'pdf' | 'docx' | 'png') => {
     <div class="rounded-[14px] border border-outline bg-surface/60 p-4 sm:p-8">
       <div
         v-if="loading && !state"
-        class="mx-auto aspect-[1/1.414] w-full max-w-2xl animate-pulse rounded-2xl bg-white shadow-soft"
+        class="mx-auto aspect-[1/1.414] w-full max-w-2xl animate-pulse rounded-2xl bg-paper shadow-soft"
       />
       <CvPreview
         v-else-if="state"

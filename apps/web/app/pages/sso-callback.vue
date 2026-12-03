@@ -42,7 +42,7 @@ useSeoMeta({ title: 'Memproses masuk — Karsa CV' })
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center bg-white px-5">
+  <div class="flex min-h-screen items-center justify-center bg-paper px-5">
     <UCard class="w-full max-w-md rounded-[14px] border border-outline shadow-soft">
       <div class="py-6 text-center">
         <span class="mx-auto flex size-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">

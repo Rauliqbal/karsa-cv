@@ -1,12 +1,10 @@
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
+import { PDFDocument, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
+import * as fontkit from '@pdf-lib/fontkit'
 import type { CvModel } from './cv-model'
+import { buildCanvasPlan, layoutCanvasBlocks, PAGE_HEIGHT_PT, PAGE_WIDTH_PT } from './canvas-layout'
+import { fitText, loadCvFont } from './fonts'
 
-const safeText = (value: string) => value
-  .replace(/[–—]/g, '-')
-  .replace(/·/g, '|')
-  .replace(/[“”]/g, '"')
-  .replace(/[‘’]/g, "'")
-  .replace(/[^\x20-\x7E]/g, '')
+const safeText = (value: string) => fitText(value)
 
 function hexToRgb(hex: string) {
   const value = hex.replace('#', '')
@@ -24,8 +22,90 @@ type Cursor = {
 
 export async function renderPdf(model: CvModel): Promise<Uint8Array> {
   const pdf = await PDFDocument.create()
-  const regular = await pdf.embedFont(StandardFonts.Helvetica)
-  const bold = await pdf.embedFont(StandardFonts.HelveticaBold)
+  pdf.registerFontkit(fontkit)
+  const regular = await pdf.embedFont(loadCvFont('regular'), { subset: true })
+  const bold = await pdf.embedFont(loadCvFont('bold'), { subset: true })
+
+  if (model.template.canvas?.length) {
+    renderCanvasTemplate(pdf, model, regular, bold)
+  } else {
+    renderLayoutTemplate(pdf, model, regular, bold)
+  }
+
+  await pdf.setTitle(model.title)
+  await pdf.setAuthor(model.name)
+  await pdf.setProducer('Skylearn CV Generator')
+
+  return pdf.save()
+}
+
+/**
+ * Custom studio templates: honour the stored canvas blocks so the exported PDF
+ * matches the on-screen preview instead of falling back to the base layout.
+ */
+function renderCanvasTemplate(
+  pdf: PDFDocument,
+  model: CvModel,
+  regular: PDFFont,
+  bold: PDFFont
+) {
+  const plans = buildCanvasPlan(model)
+  const layout = layoutCanvasBlocks(plans, (text, size, isBold) => {
+    const font = isBold ? bold : regular
+    return font.widthOfTextAtSize(safeText(text), size)
+  })
+
+  const page = pdf.addPage([PAGE_WIDTH_PT, PAGE_HEIGHT_PT])
+
+  for (const block of layout.blocks) {
+    if (block.background) {
+      page.drawRectangle({
+        x: block.x,
+        y: PAGE_HEIGHT_PT - block.y - block.h,
+        width: block.w,
+        height: block.h,
+        color: hexToRgb(block.background)
+      })
+    }
+
+    for (const rule of block.rules) {
+      page.drawLine({
+        start: { x: rule.x, y: PAGE_HEIGHT_PT - rule.y },
+        end: { x: rule.x + rule.w, y: PAGE_HEIGHT_PT - rule.y },
+        thickness: rule.thickness,
+        color: hexToRgb(rule.color)
+      })
+    }
+
+    for (const line of block.lines) {
+      page.drawText(safeText(line.text), {
+        x: line.x,
+        y: PAGE_HEIGHT_PT - line.baseline,
+        size: line.size,
+        font: line.bold ? bold : regular,
+        color: hexToRgb(line.color)
+      })
+
+      if (line.right) {
+        page.drawText(safeText(line.right.text), {
+          x: line.right.x,
+          y: PAGE_HEIGHT_PT - line.baseline,
+          size: line.right.size,
+          font: regular,
+          color: hexToRgb(line.right.color)
+        })
+      }
+    }
+  }
+}
+
+/** Built-in templates: the original flowing layout. */
+function renderLayoutTemplate(
+  pdf: PDFDocument,
+  model: CvModel,
+  regular: PDFFont,
+  bold: PDFFont
+) {
   const accent = hexToRgb(model.template.accent)
   const ink = hexToRgb('#0F172A')
   const muted = hexToRgb('#475569')
@@ -115,7 +195,7 @@ export async function renderPdf(model: CvModel): Promise<Uint8Array> {
     }
     cursor.y -= 15
     if (item.subtitle) {
-      draw(item.subtitle, contentX, cursor.y, 10, italicLike(regular), muted)
+      draw(item.subtitle, contentX, cursor.y, 10, regular, muted)
       cursor.y -= 15
     }
     for (const bullet of item.bullets) {
@@ -137,9 +217,9 @@ export async function renderPdf(model: CvModel): Promise<Uint8Array> {
     paragraph(model.headline, 24, railWidth - 48, 10, accent)
     paragraph(model.contact.join('\n'), 24, railWidth - 48, 9)
     cursor.y -= 8
-    const skillSection = model.sections.find(section => section.title === 'Skills')
+    const skillSection = model.sections.find(section => section.key === 'skills')
     if (skillSection?.chips?.length) {
-      sectionTitleInRail('SKILLS')
+      sectionTitleInRail(skillSection.title)
       for (const chip of skillSection.chips) paragraph(chip, 24, railWidth - 48, 9)
     }
     cursor.y = 842 - margin
@@ -160,7 +240,7 @@ export async function renderPdf(model: CvModel): Promise<Uint8Array> {
   }
 
   for (const section of model.sections) {
-    if (sidebar && section.title === 'Skills') continue
+    if (sidebar && section.key === 'skills') continue
     sectionTitle(section.title)
     for (const text of section.paragraphs) paragraph(text, contentX, contentWidth, 10)
     for (const item of section.entries) entry(item)
@@ -168,16 +248,4 @@ export async function renderPdf(model: CvModel): Promise<Uint8Array> {
       paragraph(section.chips.join('  |  '), contentX, contentWidth, 10)
     }
   }
-
-  await pdf.setTitle(model.title)
-  await pdf.setAuthor(model.name)
-  await pdf.setProducer('Skylearn CV Generator')
-
-  return pdf.save()
-}
-
-function italicLike(font: PDFFont) {
-  // Standard fonts don't ship a dedicated italic in every viewer; Helvetica reads
-  // cleanly as a subtitle and keeps the PDF small and ATS-parseable.
-  return font
 }

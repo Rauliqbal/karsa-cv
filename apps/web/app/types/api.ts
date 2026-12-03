@@ -1,9 +1,30 @@
+import type { UserRole } from '~/utils/roles'
+import type { CanvasBlock, CvTemplate } from '~/utils/templates'
+
 export type ApiUser = {
   clerkUserId: string
   email: string | null
   username: string | null
   fullName: string | null
   avatarUrl: string | null
+  role: UserRole
+}
+
+export type ApiTemplate = CvTemplate
+
+export type StudioTemplate = CvTemplate & {
+  canvas: CanvasBlock[]
+}
+
+export type AdminUser = {
+  clerkUserId: string
+  email: string | null
+  username: string | null
+  fullName: string | null
+  avatarUrl: string | null
+  role: UserRole
+  createdAt: string
+  updatedAt: string
 }
 
 export type ApiProfile = {

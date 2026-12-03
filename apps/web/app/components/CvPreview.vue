@@ -33,8 +33,15 @@ const compact = computed(() => props.template.layout === 'compact')
 </script>
 
 <template>
+  <CvCanvasPreview
+    v-if="template.canvas?.length"
+    :state="state"
+    :template="template"
+  />
+
   <article
-    class="font-resume relative mx-auto aspect-[1/1.414] w-full overflow-hidden rounded-2xl border border-outline bg-white shadow-soft"
+    v-else
+    class="font-resume cv-paper relative mx-auto aspect-[1/1.414] w-full overflow-hidden rounded-2xl border border-outline bg-white shadow-soft"
     :style="{ maxWidth: '620px' }"
     aria-label="Pratinjau CV"
   >
@@ -108,7 +115,7 @@ const compact = computed(() => props.template.layout === 'compact')
           :class="header ? 'absolute inset-x-0 top-0 px-7 pt-5 text-white' : ''"
         >
           <p
-            class="font-display text-[19px] leading-6 font-bold"
+            class="text-[19px] leading-6 font-bold"
             :class="header ? 'text-white' : 'text-ink'"
           >
             {{ name }}

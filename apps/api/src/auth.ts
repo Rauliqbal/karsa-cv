@@ -4,6 +4,20 @@ const secretKey = process.env.CLERK_SECRET_KEY
 const publishableKey = process.env.CLERK_PUBLISHABLE_KEY ?? process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 const allowDevAuth = process.env.ALLOW_DEV_AUTH === 'true' || (!secretKey && process.env.NODE_ENV !== 'production')
 
+// Clerk tolerates 5s of clock drift by default. Local machines with a slightly
+// wrong clock would otherwise reject valid session tokens with
+// "session-token-iat-in-the-future". Allow a configurable, modest tolerance.
+function resolveClockSkew(): number {
+  const raw = process.env.CLERK_CLOCK_SKEW_MS?.trim()
+  if (raw) {
+    const configured = Number(raw)
+    if (Number.isFinite(configured) && configured >= 0) return configured
+  }
+  return 60_000
+}
+
+const clockSkewInMs = resolveClockSkew()
+
 const clerk = secretKey
   ? createClerkClient({
       secretKey,
@@ -28,8 +42,9 @@ export async function resolveIdentity(request: Request, headers: Headers): Promi
         .filter(Boolean)
 
       const state = await clerk.authenticateRequest(request, {
-        ...(authorizedParties?.length ? { authorizedParties } : {})
-      })
+        ...(authorizedParties?.length ? { authorizedParties } : {}),
+        clockSkewInMs
+      } as Parameters<typeof clerk.authenticateRequest>[1] & { clockSkewInMs: number })
       const auth = state.toAuth()
       if (state.isAuthenticated && auth?.userId) {
         return { userId: auth.userId, source: 'clerk' }
