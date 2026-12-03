@@ -358,5 +358,6 @@ const faqs = [
       </section>
     </main>
     <AppFooter />
+    <LandingChatWidget />
   </div>
 </template>
