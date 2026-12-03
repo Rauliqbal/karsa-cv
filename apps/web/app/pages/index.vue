@@ -4,9 +4,20 @@ import featureLaptopImage from "~/assets/images/feature2.png";
 import ctaImage from "~/assets/images/cta.png";
 
 useSeoMeta({
-  title: "Karsa CV — CV yang berkarsa",
-  description:
-    "Buat CV profesional dengan template ramah ATS. Isi biodata, pilih gaya, lalu unduh dalam DOCX, PNG, atau PDF.",
+  title: 'Karsa CV - Buat CV Profesional yang Siap Dilirik',
+  description: 'Buat CV profesional dengan mudah. Isi data, pilih template ramah ATS, lalu unduh CV sebagai PDF, DOCX, atau PNG.',
+  ogTitle: 'Karsa CV - Buat CV Profesional yang Siap Dilirik',
+  ogDescription: 'Buat CV profesional dengan mudah. Isi data, pilih template ramah ATS, lalu unduh CV sebagai PDF, DOCX, atau PNG.',
+  ogType: 'website',
+  ogUrl: 'https://karsacv.rauliqbal.my.id/',
+  twitterTitle: 'Karsa CV - Buat CV Profesional yang Siap Dilirik',
+  twitterDescription: 'Buat CV profesional dengan mudah. Isi data, pilih template ramah ATS, lalu unduh CV sebagai PDF, DOCX, atau PNG.',
+  twitterCard: 'summary',
+  robots: 'index, follow'
+});
+
+useHead({
+  link: [{ rel: 'canonical', href: 'https://karsacv.rauliqbal.my.id/' }]
 });
 
 const features = [

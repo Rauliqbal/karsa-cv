@@ -12,10 +12,14 @@ useHead({
 })
 
 useSeoMeta({
-  title: 'Karsa CV — Buat CV yang mudah dibaca',
-  description: 'Pembuat CV dengan template ramah ATS, form biodata lengkap, dan unduhan DOCX, PNG, serta PDF.',
-  ogTitle: 'Karsa CV',
-  ogDescription: 'Buat CV yang jelas dan mudah dibaca, lalu unduh sebagai DOCX, PNG, atau PDF.'
+  title: 'Karsa CV - Buat CV Profesional dan Ramah ATS',
+  description: 'Buat CV profesional dengan mudah. Isi data, pilih template ramah ATS, lalu unduh sebagai PDF, DOCX, atau PNG.',
+  ogTitle: 'Karsa CV - Buat CV Profesional dan Ramah ATS',
+  ogDescription: 'Buat CV profesional dengan mudah. Isi data, pilih template ramah ATS, lalu unduh sebagai PDF, DOCX, atau PNG.',
+  ogType: 'website',
+  ogSiteName: 'Karsa CV',
+  ogLocale: 'id_ID',
+  twitterCard: 'summary'
 })
 </script>
 
