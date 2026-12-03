@@ -94,7 +94,10 @@ const templateBodySchema = t.Object({
 })
 
 export const app = new Elysia()
-  .use(cors({ origin: true, credentials: true }))
+  .use(cors({
+    origin: ['https://karsacv.rauliqbal.my.id', 'http://localhost:3000'],
+    credentials: true
+  }))
   .get('/health', () => ({ ok: true, service: 'karsacv-api' }))
   .get('/api/templates', async () => [
     ...templates,
