@@ -45,6 +45,17 @@ Kunci web dan API harus berasal dari instance Clerk yang sama. Setelah kunci web
 
 > Jangan commit file `.env` atau kunci Clerk.
 
+### Jika token ditolak karena jam sistem
+
+Error `session-token-iat-in-the-future` muncul saat jam komputer lebih lambat dari jam server Clerk. API memberi toleransi 60 detik secara default. Ubah bila perlu:
+
+```bash
+# apps/api/.env
+CLERK_CLOCK_SKEW_MS=60000
+```
+
+Tetap disarankan menyalakan sinkronisasi waktu otomatis di sistem operasi agar jam kembali akurat.
+
 ## Halaman
 
 | Rute | Fungsi |
@@ -56,6 +67,24 @@ Kunci web dan API harus berasal dari instance Clerk yang sama. Setelah kunci web
 | `/dashboard/templates` | Pilih salah satu dari enam template. |
 | `/dashboard/preview` | Pratinjau CV dan unduhan. |
 | `/dashboard/profile` | Nama tampilan dan foto profil akun. |
+| `/studio/templates` | Studio canvas drag-and-drop untuk membuat template CV (role Creator/Admin). |
+| `/admin/users` | Daftar pengguna dan pengaturan role (role Admin). |
+
+## Role pengguna
+
+Setiap pengguna punya satu role di kolom `users.role`. Pengguna baru otomatis menjadi **Guest**.
+
+| Role | Bisa membuat CV | Studio template | Kelola pengguna |
+| --- | :---: | :---: | :---: |
+| `guest` | Ya | Tidak | Tidak |
+| `creator` | Ya | Ya | Tidak |
+| `admin` | Ya | Ya | Ya |
+
+- **Guest** memakai template bawaan dan template custom yang sudah dipublikasikan.
+- **Creator** bisa membuka `/studio/templates`, menyusun template di kanvas A4 dengan drag-and-drop, lalu mempublikasikannya agar bisa dipakai semua pengguna.
+- **Admin** bisa mengubah role pengguna lain di `/admin/users`.
+
+Untuk menetapkan admin pertama tanpa database seed, isi `ADMIN_USER_IDS` (Clerk user id) atau `ADMIN_EMAILS` di `apps/api/.env`. `bun run db:seed` juga menjadikan `demo_user` sebagai admin.
 
 ## Database
 
@@ -80,7 +109,7 @@ Secara default database dibuat otomatis di `apps/api/src/data/karsacv.db`. Set `
 Endpoint utama:
 
 - `GET /health`
-- `GET /api/templates`
+- `GET /api/templates` — template bawaan + template studio yang dipublikasikan
 - `GET /api/state`
 - `PUT /api/profile`
 - `PUT /api/biodata`
@@ -88,6 +117,12 @@ Endpoint utama:
 - `PATCH /api/resumes/:id`
 - `DELETE /api/resumes/:id`
 - `GET /api/export/:resumeId/:format` dengan `pdf`, `docx`, atau `png`
+- `GET /api/studio/templates` — daftar template milik Creator/Admin
+- `POST /api/studio/templates` — buat template canvas
+- `PUT /api/studio/templates/:id` — ubah template canvas
+- `DELETE /api/studio/templates/:id` — hapus template canvas
+- `GET /api/admin/users` — daftar pengguna (Admin)
+- `PATCH /api/admin/users/:id/role` — ubah role pengguna (Admin)
 
 Semua endpoint selain health dan templates membutuhkan token Clerk (`Authorization: Bearer ...`) atau, saat mode demo aktif, header `x-user-id`.
 
@@ -95,11 +130,18 @@ Semua endpoint selain health dan templates membutuhkan token Clerk (`Authorizati
 
 - **PDF** dibuat dengan `pdf-lib`, dua kolom/header mengikuti template, dan tetap berbasis teks agar mudah dipetakan ATS.
 - **DOCX** dibuat dengan `docx`, memakai heading, bullet, dan tabel sederhana sehingga mudah diedit di Word atau Google Docs.
-- **PNG** dirender dengan `@napi-rs/canvas` memakai font Atkinson Hyperlegible yang dibundling di `apps/api/assets/fonts`.
+- **PNG** dirender dengan `@napi-rs/canvas`.
+- Semua format memakai font **Inter** yang dibundling di `apps/api/assets/fonts` (PDF menyematkan subset TTF, DOCX merujuk `Inter`, PNG memuat TTF yang sama), sehingga hasil unduhan identik dengan pratinjau.
+
+Template studio memakai kanvas untuk pratinjau visual. Saat diunduh, mesin ekspor mengikuti **kanvas** tersebut: setiap blok dipetakan ke koordinat halaman A4 (`apps/api/src/export/canvas-layout.ts`), termasuk pembungkusan dan pemotongan teks sesuai tinggi blok. Template bawaan yang tidak punya kanvas tetap memakai layout dasarnya (classic/compact/sidebar/header).
+
+## Tema terang & gelap
+
+Tema mengikuti preferensi sistem saat pertama dibuka. Tombol tema di header menyimpan pilihan pengguna di `localStorage` (`karsa-color-mode`). Pratinjau dan unduhan CV selalu memakai kertas terang agar hasil ekspor tetap konsisten.
 
 ## Gaya visual
 
-Warna utama: `#3B82F6`, `#60A5FA`, `#1D4ED8`, `#DBEAFE`. Aksen: sun `#FBBF24`, leaf `#22C55E`, coral `#F87171`, berry `#A855F7`. Permukaan putih dengan cool surface `#F8FAFC`, ink `#0F172A`, outline `#E2E8F0`. Tipografi memakai Atkinson Hyperlegible untuk teks dan Nunito untuk display, dengan target minimal 16px dan area sentuh 56px pada aksi utama.
+Warna utama forest `#173D32` dengan latar ivory `#F6F2E9`, aksen terracotta `#C47755`, dan gold `#D5B895`. Mode gelap memakai latar `#0C1210`/`#17201C`, teks `#E9EFEA`, dan aksen mint `#8FD3B3`. Tipografi memakai **Poppins** untuk seluruh antarmuka website, dan **Inter** khusus dokumen CV (pratinjau serta PDF/DOCX/PNG).
 
 ## Skrip
 

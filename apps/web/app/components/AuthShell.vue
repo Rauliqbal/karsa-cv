@@ -6,7 +6,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="min-h-screen bg-white">
+  <div class="min-h-screen bg-paper">
     <div class="mx-auto grid min-h-screen max-w-7xl lg:grid-cols-[1.05fr_0.95fr]">
       <aside class="relative hidden overflow-hidden bg-sky-50 px-12 py-12 lg:flex lg:flex-col lg:justify-between">
         <div class="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-sun-bright/25 blur-3xl" />
@@ -37,7 +37,7 @@ defineProps<{
 
           <ul class="mt-10 space-y-4">
             <li class="flex items-start gap-3">
-              <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-sky-600 shadow-soft">
+              <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-paper text-sky-600 shadow-soft">
                 <UIcon
                   name="i-lucide-shield-check"
                   class="size-5"
@@ -46,7 +46,7 @@ defineProps<{
               <span class="text-base text-ink-muted">Template ATS tanpa dekorasi yang membingungkan mesin.</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-leaf-deep shadow-soft">
+              <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-paper text-leaf-deep shadow-soft">
                 <UIcon
                   name="i-lucide-file-check-2"
                   class="size-5"
@@ -55,7 +55,7 @@ defineProps<{
               <span class="text-base text-ink-muted">Tiga format unduhan, semuanya dari data yang sama.</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-sun-deep shadow-soft">
+              <span class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-paper text-sun-deep shadow-soft">
                 <UIcon
                   name="i-lucide-sparkles"
                   class="size-5"
@@ -71,7 +71,15 @@ defineProps<{
         </p>
       </aside>
 
-      <main class="flex items-center justify-center px-5 py-10 sm:px-10">
+      <main class="relative flex items-center justify-center px-5 py-10 sm:px-10">
+        <div class="absolute right-5 top-5">
+          <UColorModeButton
+            color="neutral"
+            variant="ghost"
+            size="sm"
+            class="rounded-xl"
+          />
+        </div>
         <div class="w-full max-w-md">
           <NuxtLink
             to="/"
@@ -87,7 +95,7 @@ defineProps<{
             {{ subtitle }}
           </p>
 
-          <div class="mt-8 rounded-[28px] border border-outline bg-white p-6 shadow-soft sm:p-8">
+          <div class="mt-8 rounded-[28px] border border-outline bg-paper p-6 shadow-soft sm:p-8">
             <slot />
           </div>
         </div>

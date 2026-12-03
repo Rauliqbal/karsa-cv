@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm'
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
+import type { UserRole } from '../roles'
 
 const timestamps = {
   createdAt: text('created_at').notNull().default(sql`(CURRENT_TIMESTAMP)`),
@@ -12,6 +13,7 @@ export const users = sqliteTable('users', {
   username: text('username'),
   fullName: text('full_name'),
   avatarUrl: text('avatar_url'),
+  role: text('role', { enum: ['guest', 'creator', 'admin'] }).notNull().default('guest').$type<UserRole>(),
   ...timestamps
 })
 
@@ -82,6 +84,23 @@ export const resumes = sqliteTable('resumes', {
   ...timestamps
 })
 
+export const customTemplates = sqliteTable('custom_templates', {
+  id: text('id').primaryKey(),
+  ownerId: text('owner_id').notNull().references(() => users.clerkUserId, { onDelete: 'cascade' }),
+  name: text('name').notNull().default('Untitled template'),
+  description: text('description').notNull().default(''),
+  category: text('category', { enum: ['ats', 'design'] }).notNull().default('design').$type<'ats' | 'design'>(),
+  baseLayout: text('base_layout', { enum: ['classic', 'sidebar', 'header', 'compact'] })
+    .notNull()
+    .default('classic')
+    .$type<'classic' | 'sidebar' | 'header' | 'compact'>(),
+  accent: text('accent').notNull().default('#173D32'),
+  soft: text('soft').notNull().default('#E7EFEA'),
+  canvas: text('canvas').notNull().default('[]'),
+  isPublished: integer('is_published', { mode: 'boolean' }).notNull().default(true),
+  ...timestamps
+})
+
 export type User = typeof users.$inferSelect
 export type Profile = typeof profiles.$inferSelect
 export type Experience = typeof experiences.$inferSelect
@@ -89,3 +108,4 @@ export type Education = typeof educations.$inferSelect
 export type Skill = typeof skills.$inferSelect
 export type Project = typeof projects.$inferSelect
 export type Resume = typeof resumes.$inferSelect
+export type CustomTemplate = typeof customTemplates.$inferSelect

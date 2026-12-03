@@ -39,11 +39,15 @@ const save = async () => {
   }
 }
 
-const accountFields = computed(() => [
-  { label: 'Nama tampilan', value: auth.displayName.value, icon: 'i-lucide-user-round' },
-  { label: 'Email akun', value: auth.email.value || state.value?.user?.email || '—', icon: 'i-lucide-mail' },
-  { label: 'Username Clerk', value: state.value?.user?.username || '—', icon: 'i-lucide-at-sign' }
-])
+const accountFields = computed(() => {
+  const role = state.value?.user?.role ?? 'guest'
+  return [
+    { label: 'Nama tampilan', value: auth.displayName.value, icon: 'i-lucide-user-round' },
+    { label: 'Email akun', value: auth.email.value || state.value?.user?.email || '—', icon: 'i-lucide-mail' },
+    { label: 'Username Clerk', value: state.value?.user?.username || '—', icon: 'i-lucide-at-sign' },
+    { label: 'Role', value: roleLabel(role), icon: roleOption(role).icon }
+  ]
+})
 </script>
 
 <template>

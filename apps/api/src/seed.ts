@@ -6,8 +6,10 @@ const userId = process.env.SEED_USER_ID ?? 'demo_user'
 const now = new Date().toISOString()
 
 sqlite.exec(`
-  INSERT OR IGNORE INTO users (clerk_user_id, email, username, full_name, created_at, updated_at)
-  VALUES ('${userId}', 'maya@example.com', 'maya', 'Maya Putri', '${now}', '${now}');
+  INSERT OR IGNORE INTO users (clerk_user_id, email, username, full_name, role, created_at, updated_at)
+  VALUES ('${userId}', 'maya@example.com', 'maya', 'Maya Putri', 'admin', '${now}', '${now}');
+
+  UPDATE users SET role = 'admin' WHERE clerk_user_id = '${userId}';
 
   INSERT OR IGNORE INTO profiles (user_id, full_name, headline, summary, email, phone, location, website, linkedin, github, photo_url, updated_at)
   VALUES ('${userId}', 'Maya Putri', 'Frontend Engineer', 'Frontend engineer with 5 years of experience building accessible learning products. I care about clear interfaces, fast pages, and thoughtful details.', 'maya@example.com', '+62 812 3456 7890', 'Bandung, Indonesia', 'https://maya.dev', 'https://linkedin.com/in/maya', 'https://github.com/maya', '', '${now}');

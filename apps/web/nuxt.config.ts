@@ -15,7 +15,11 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/main.css'],
   colorMode: {
-    preference: 'light'
+    preference: 'system',
+    fallback: 'light',
+    classSuffix: '',
+    storageKey: 'karsa-color-mode',
+    disableTransition: false
   },
   ui: {
     eslint: {
