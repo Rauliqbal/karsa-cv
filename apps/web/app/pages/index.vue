@@ -155,7 +155,7 @@ const faqs = [
                 <span class="resume-badge"
                   ><UIcon name="i-lucide-check" /> Ramah ATS</span
                 >
-                <div class="resume-name">Nadia Anindya</div>
+                <div class="resume-name">Azura Naura</div>
                 <div class="resume-role">Marketing Specialist</div>
                 <div class="resume-section">
                   <strong>PROFIL</strong>
